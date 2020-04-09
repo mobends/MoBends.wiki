@@ -59,3 +59,57 @@ Let's clear some things up.
 
 #### State Nodes
 A state node describes a state the entity can be in. We can decide whether we want the entity to be in a specific state or not, or when to change the state. In my example, I want the player to either play my jumping animation or not. For this I'm going to need two states: **Not Jumping** and **Jumping**.
+
+Let's change our file to this:
+```jsonc
+{
+    "targets": {
+        "mobends-player": {
+            "entryNode": 0,
+            "nodes": [
+                // We add two nodes, one for each state
+                {
+                    // (Node 0)
+                    // With connections we can decide when we want to change the state.
+                    "connections": [
+                        {
+                            // Let's describe a connection between this one node 1
+                            "targetNodeIndex": 1,
+                            // A change to node 1 will happen once this condition is fulfilled.
+                            // In this case, it's once the state of the player is AIRBORNE, so we're
+                            // not on ground anymore.
+                            "triggerCondition": {
+                                "type": "core:state",
+                                "state": "AIRBORNE"
+                            }
+                        }
+                    ]
+                },
+                {
+                    // (Node 1)
+                    "connections": [
+                        // We change back to node 0 once the player is on ground again.
+                        {
+                            "targetNodeIndex": 0,
+                            "triggerCondition": {
+                                "type": "core:state",
+                                "state": "ON_GROUND"
+                            }
+                        }
+                    ],
+                    // We can additionally perform animations when the player is at this state.
+                    "layers": [
+                        {
+                            "type": "KEYFRAME",
+                            "animationKey": "jump",
+                            "playbackSpeed": 3.5
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "keyframeAnimations": {
+    }
+}
+```
