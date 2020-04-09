@@ -1,7 +1,7 @@
-# What's a BendsPack?
+## What's a BendsPack?
 BendsPacks are packs of additional user-created content for the Mo' Bends mod. They can add and alter animations for mobs animated by the core mod itself, or by addons.
 
-# Where can I get BendsPacks?
+## Where can I get BendsPacks?
 You can get the official BendsPacks from the **Mo' Bends Menu** inside the game. Just go into the **Packs** tab!
 
 BendsPacks can also be downloaded directly from the creator in the forms of two files:
