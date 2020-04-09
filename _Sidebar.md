@@ -1,0 +1,3 @@
+- [Home](https://github.com/mobends/MoBends/wiki)
+- [Features](https://github.com/mobends/MoBends/wiki/Features)
+- [BendsPacks](https://github.com/mobends/MoBends/wiki/BendsPacks)
