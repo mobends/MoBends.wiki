@@ -15,6 +15,31 @@ A resource-pack that wants to add animations for mobs can contain the following:
 - **Mutator files** - .json files containing instructions on how a model should be mutated (what body parts should change and how) in order to then have a wider range of motions the character is able to perform. Default mutators for some mobs are shipped with Mo' Bends, so you can just base your animations on those.
 - **Metadata files** - .json files which the system is going to use to translate body part names into internal code field names. This separation is useful since the names of body parts in-code change frequently from version to version, and we want to keep these resource-packs as cross-version as we can. These files are rarely going to have to get created by resource-pack creators, unless they want to animate a mob outside of vanilla.
 
+### File structure
+In the following resource-pack file structure, the `<modid>` parameter should be replaced by:
+- If creating a mod, that mod's id
+- If creating a resource-pack: `mobends`
+
+```
+└── assets
+    └── <modid>
+        ├── bendsanimators
+        │   ├── wolf.bends
+        |   ├── player.bends
+        |   └── (...)
+        |
+        └── bendsmutators
+        |   ├── wolf.json
+        |   ├── player.json
+        |   └── (...)
+        |
+        └── bendsmeta
+            ├── wolf.json
+            ├── player.json
+            └── (...)
+
+```
+
 ### Mutator files
 ```jsonc
 {
