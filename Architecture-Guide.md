@@ -13,7 +13,91 @@ These asset files can be provided by both resource-packs as well as mods, which 
 A resource-pack that wants to add animations for mobs can contain the following:
 - **Animator files** - this is a file in a custom binary format holding animation data and a description of a finite-state-machine that controls when certain animations will get played. They have to specify which *mutator* they're basing their animators on to avoid conflicts and increase compatibility. This coupling could in theory allow users to swap between mutators and their associated animation sets on the fly.
 - **Mutator files** - .json files containing instructions on how a model should be mutated (what body parts should change and how) in order to then have a wider range of motions the character is able to perform. Default mutators for some mobs are shipped with Mo' Bends, so you can just base your animations on those.
-- **Part map files** - .json files which the system is going to use to translate body part names into internal code field names. This separation is useful since the names of body parts in-code change frequently from version to version, and we want to keep these resource-packs as cross-version as we can. These files are rarely going to have to get created by resource-pack creators, unless they want to animate a mob outside of vanilla.
+- **Metadata files** - .json files which the system is going to use to translate body part names into internal code field names. This separation is useful since the names of body parts in-code change frequently from version to version, and we want to keep these resource-packs as cross-version as we can. These files are rarely going to have to get created by resource-pack creators, unless they want to animate a mob outside of vanilla.
+
+### Mutator files
+```jsonc
+{
+    /**
+     * Describe how you'd like to change the existing parts of a model.
+     */
+    "mutate": {
+        "bodyPart1": {
+            "parent": "root", // [Optional]
+            /**
+             * [Optional]
+             * Typically used when this part is part of a bigger whole, and the 'extentionPart1'
+             * is the continuation of that bigger whole. Used for example by arms and item placement,
+             * where we expect the end of the "arm" to be at the hand, instead of mid-way through.
+             */
+            "extendedBy": "extentionPart1",
+            "position": [0, 1.5, 2], // The pivot position of this body part
+            "boxes": [
+                {
+                    "position":     [-3, -3.5, -8], // The offset position of this box
+                    "dimensions":   [6, 6, 9], // The dimensions (size)
+                    /**
+                     * [Optional] Each inner field (recursive) is also optional. Used for offsetting/rotating faces to alter
+                     * their UV coordinates relative to the standard cube mapping.
+                     */
+                    "faces": {
+                        "TOP":    { "offsetX": 9,   "offsetY": 6 },
+                        "BOTTOM": { "offsetX": -8,  "offsetY": 6, "rotate": "HALF_TURN" },
+                        "LEFT":   { "offsetX": -3,  "offsetY": -3, "rotate": "CLOCKWISE" },
+                        "RIGHT":  { "offsetX": 0,   "offsetY": -3, "rotate": "COUNTER_CLOCKWISE" },
+                        "FRONT":  { "offsetX": 1 },
+                        "BACK":   { "offsetY": -9 }
+                    }
+                }
+                // ...
+            ]
+        }
+        // ...
+    },
+    /**
+     * Describe what new parts you'd like to add to the model.
+     */
+    "add": {
+        "root": {
+            "position": [0, 0, 0]
+        },
+        "extentionPart1": {
+            "parent": "bodyPart1", // [Optional]
+            "position": [0, 2, -4], // The pivot position of this body part
+            "textureOffset": [0, 12], // The top-left origin of where cube mapping should start.
+            "boxes": [
+                {
+                    "position": [-1.5, 0, -4], // The offset position of this box
+                    "dimensions": [3, 1, 4], // The dimensions (size)
+                    /**
+                     * [Optional] (Same as the previous body part)
+                     */
+                    "faces": { /* Same as the previous body part */}
+                }
+                // ...
+            ]
+        }
+    }
+}
+```
+
+### Metadata files
+
+```jsonc
+{
+    "parts": {
+        "body": { "fieldName": "bodyField" },
+        "head": { "fieldName": "headField" },
+        "mane": { "fieldName": "upperBodyField" },
+        "leg1": { "fieldName": "leg0Field" },
+        "leg2": { "fieldName": "leg1Field" },
+        "leg3": { "fieldName": "leg2Field" },
+        "leg4": { "fieldName": "leg3Field" },
+        "tail": { "fieldName": "tailField" }
+        // ...
+    }
+}
+```
 
 ## Finite State Machines (KUMO)
 *Finite state machines* allow us to describe how characters should react to their current state and to the state of their world. The reactions have to be purely visual, as in animations (so no additional interaction and/or functionality from mobs). These finite state machines are described in binary form, contained within *animator* files.
