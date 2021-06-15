@@ -44,6 +44,12 @@ In the following resource-pack file structure, the `<modid>` parameter should be
 ```jsonc
 {
     /**
+     * A unique identifier of this mutator. No two mutators can exist with the same id. To avoid that conflict,
+     * please adhere to the following standard: `[author/name of the pack]/[location of mob]`
+     */
+    "id": "examplepack/minecraft:wolf",
+    "target": "minecraft:wolf", // Which mob we're mutating. The ID above should match this location.
+    /**
      * Describe how you'd like to change the existing parts of a model.
      */
     "mutate": {
@@ -107,9 +113,10 @@ In the following resource-pack file structure, the `<modid>` parameter should be
 ```
 
 ### Metadata files
-
+Be very careful when providing those, as it may cause conflict when using multiple resource-packs. Only create when absolutely necessary.
 ```jsonc
 {
+    "target": "minecraft:wolf", // Which mob we're providing metadata for.
     "parts": {
         "body": { "fieldName": "bodyField" },
         "head": { "fieldName": "headField" },
