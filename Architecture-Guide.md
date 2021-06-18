@@ -1,7 +1,7 @@
-# Architecture Guide
+# Motivation
 This is a document describing the ideal state of the Mo' Bends architecture. This is how it should all work in the end, and is the current target for the **1.0.0** release of **Mo' Bends** for **1.16.4**.
 
-## Assets
+# Assets
 In the new architecture, I chose to separate the assets (animations, models, state-machines) from the systems. This is done because assets shouldn't have
 to change between versions of Minecraft, they shouldn't depend on which version of Minecraft the animations are being played and applied on. The systems
 on the other hand work hand-in-hand with the Minecraft code in order to bring these assets to life. The code should be general, minimal and testable so that porting is easier.
@@ -15,7 +15,7 @@ A resource-pack that wants to add animations for mobs can contain the following:
 - **Mutator files** - .json files containing instructions on how a model should be mutated (what body parts should change and how) in order to then have a wider range of motions the character is able to perform. Default mutators for some mobs are shipped with Mo' Bends, so you can just base your animations on those.
 - **Metadata files** - .json files which the system is going to use to translate body part names into internal code field names. This separation is useful since the names of body parts in-code change frequently from version to version, and we want to keep these resource-packs as cross-version as we can. These files are rarely going to have to get created by resource-pack creators, unless they want to animate a mob outside of vanilla.
 
-### File structure
+## File structure
 In the following resource-pack file structure, the `<modid>` parameter should be replaced by:
 - If creating a mod, that mod's id
 - If creating a resource-pack: `mobends`
@@ -40,7 +40,7 @@ In the following resource-pack file structure, the `<modid>` parameter should be
 
 ```
 
-### Mutator files
+## Mutator files
 ```jsonc
 {
     /**
@@ -112,8 +112,9 @@ In the following resource-pack file structure, the `<modid>` parameter should be
 }
 ```
 
-### Metadata files
+## Metadata files
 Be very careful when providing those, as it may cause conflict when using multiple resource-packs. Only create when absolutely necessary.
+If you find the need to create one, see if there is any other resource pack mutating the same mob as you plan to, and agree on using the same mapping as in their metadata files.
 ```jsonc
 {
     "target": "minecraft:wolf", // Which mob we're providing metadata for.
@@ -133,3 +134,26 @@ Be very careful when providing those, as it may cause conflict when using multip
 
 ## Finite State Machines (KUMO)
 *Finite state machines* allow us to describe how characters should react to their current state and to the state of their world. The reactions have to be purely visual, as in animations (so no additional interaction and/or functionality from mobs). These finite state machines are described in binary form, contained within *animator* files.
+
+# Which mutators are applied and which are not?
+## Motivation
+Only one mutator per model can be applied at a time, and we assume there's mostly a one-to-one correspondance between an entity type and a model instance. We can therefore limit the number of applied mutators with the same target to at most one.
+
+## Possible solutions
+1. Picking an atribtrary mutator, unless a mutator id has been specified in the config. *(solution for the first implementation)*
+2. ... (?)
+
+## UI Proposals (not MVP)
+We need a way to change which mutators are applied through the UI.
+- A list of loaded mutators categories by their target, each labeled by the resource packs they come from (maybe the filename).
+  The user can then click on a "Set default" button to use that particular mutator for that target by default.
+
+# In what order are the animation sets applied?
+## Motivation
+The whole idea of BendsPacks is to extend the default animation set of Mo' Bends. That means that resource pack embedded animators shouldn't have to reinvent the wheel and create each and every animation. They could for example create just one, which plays at a specific condition but falls back to the default animator otherwise. This could be achieved by creating a *"Fall-Through"* node, which does nothing but letting the previous layer take the spotlight. That means that if an animation set doesn't have any *"Fall-Through"* nodes and is non-empty, it totally overrides the previously applied animators (which means none of the previous animators have to be evaluated). Let's call this type of animator *"overriding"*.
+
+How do we pick which overriding animator should be the one to get evaluated? And what about the other animators, in what order should they get applied?
+
+## Possible solutions
+1. For each mutator, choose an arbitrary overriding animator as the primary one, and keep the non-overriding animators in an arbitrary order. This shouldn't be a problem for the first versions of the system as we don't expect many overriding animators to be made. *(solution for the first implementation)*
+2. ... (?)
