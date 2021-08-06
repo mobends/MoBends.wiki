@@ -23,6 +23,12 @@ In the following resource-pack file structure, the `<modid>` parameter should be
 ```
 └── assets
     └── <modid>
+        ├── bendsanimations
+        │   ├── wolf_idle.bendsanim
+        │   ├── wolf_sitting.bendsanim
+        |   ├── player_walk.bendsanim
+        |   └── (...)
+        |
         ├── bendsanimators
         │   ├── wolf.bends
         |   ├── player.bends
@@ -157,3 +163,7 @@ How do we pick which overriding animator should be the one to get evaluated? And
 ## Possible solutions
 1. For each mutator, choose an arbitrary overriding animator as the primary one, and keep the non-overriding animators in an arbitrary order. This shouldn't be a problem for the first versions of the system as we don't expect many overriding animators to be made. *(solution for the first implementation)*
 2. ... (?)
+
+# How to disable certain animations?
+## Motivation
+A user could want to disable certain animations if they don't like their look or if it breaks some other functionality. Right now we only allow disabling animations on the level of whole targets.
