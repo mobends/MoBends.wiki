@@ -9,7 +9,7 @@ You can disable animations for whole entities at a time.
 (Right now, toggling specific animations is not supported).
 
 Example:
-```json
+```INI
 animated {
     B:"mobends-minecraft:skeleton"=true
     B:"mobends-minecraft:spider"=true
@@ -56,7 +56,7 @@ Mo' Bends can be put on the server-side to unlock additional configuration.
 | movementLimited | true/false | true | Does the server limit excessive bends pack transformation?
 
 Example:
-```json
+```INI
 server {
     B:bendsPacksAllowed=true
     B:modelScalingAllowed=false
