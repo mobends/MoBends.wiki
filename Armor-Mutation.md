@@ -1,11 +1,19 @@
+# Armor Mutation
+
 This document describes the problems regarding the creating of a global system for working custom armors.
 
-### How Minecraft's armors work:
+## Table of Contents
+* [How Minecraft's armors generally work](#how-armors-work)
+* [Model Standard Proposition](#msp)
+  * [When will an armor model get considered for Mutation?](#msp-when)
+  * [Types of models](#msp-types-of-models)
+
+
+## How Minecraft's armors generally work <a class='anchor' id='how-armors-work'></a>
 - Armors model instances are used across entities, and across body-parts.
 - If we'd want some body parts to stay vanilla, and some not, we'd have to somehow show
   the same instance in different states in the same frame.
 - We can't create another instance, since some armors are custom.
-- *There's also the "Resource" type armors, which I need to look further into (Ice & Fire: Dragons is an example of using those).*
 
 ### Things that the outside world can do to the instances:
 - Changing visibility between renders of the same part in a single frame.
@@ -21,19 +29,19 @@ This document describes the problems regarding the creating of a global system f
 - The original rotation point and rotation angles have to stay unaltered, and they have
   to behave as they were during vanilla, so that when we swap all the rotations and positions are consistant.
   
-## New Standard Proposition
+# Model Standard Proposition <a class='anchor' id='msp'></a>
 This proposition's aim is to standardise the creation of custom armors in a way where Mo' Bends can safely and easily mutate them, adding changes to fit the animated model if need be. These guidelines should be very easy for developers to implement into their mods.
 
 Legend:
 - ***Mutation*** - The act of adjusting an armor model to fit the animations of Mo' Bends. This could involve making some parts of the armor follow specific body parts, or in more drastic cases, splitting boxes in two.
-- ***MR*** - An instance of the ModelRenderer class, usually representing a cluster of boxes, rotation and moving as a whole. It can also be used only as an invisible pivot point,
+- ***MR*** - An instance of the ModelRenderer class, usually representing a cluster of boxes, rotating and moving as a whole. It can also be used as an invisible pivot point,
 where other visible MRs can have it as a parent.
-- ***Box*** - A box that has it's own position and texture offset relative to the pivot point of it's parent MR. This is what actually going to show up in-game.
-- ***Standalone MR*** - An MR that's not child of any other MR. That means that it gets rendered seperate from the others.
+- ***Box*** - A box that has it's own texture offset and position relative to the pivot point of it's parent MR. This is what actually going to show up in-game.
+- ***Standalone MR*** - An MR that's not a child of any other MR. It means that it most likely gets rendered seperate from the others.
 - ***Child MR*** - An MR that is a child of another MR.
 - ***Limb split boundary*** - The boundary where the upper arm/leg and the lower arm/leg would meet after splitting the limb.
 
-### When will an armor model get considered for Mutation?
+## When will an armor model get considered for Mutation? <a class='anchor' id='msp-when'></a>
 The model has to be an instance of a class (let's call it the `Model` class) that extends the `ModelBiped` class. This means that by default they have the base humanoid body-parts:
 - `bipedBody`
 - `bipedHead`
@@ -44,17 +52,11 @@ The model has to be an instance of a class (let's call it the `Model` class) tha
 
 Let's call them ***Original MRs***.
 
-**Warning**: The `bipedHeadwear` model is not being taken into account because it complicated the system. Please refrain from using this model part in any way.
+**Warning**: The `bipedHeadwear` model is not being taken into account because it complicates the system. Please refrain from using this model part in any way.
 
-### Original MRs
-Any boxes attached directly to *Original MRs* are going to be considered for slicing. Slicing will occur only when the boxes lie on the *Limb split boundary*. They will automatically be moved around with the animated limbs, as they did during vanilla.
-
-**Warning**: Although this is pretty unlikely for mod developers to do, and I advice against it, but if any offset is applied to the boxes during the runtime of the game (post initialization), it's going to get lost and won't be reflected in Mo' Bends. If you want to move boxes individually, you have to put them in seperate MRs.
-
-### Direct children of Original MRs
-MRs which are direct children of the Original MRs are going to become children of their mutated counterparts. That means that they will follow the movement of the parent limb. The rotation point and rotation angles are kept as they are (mutable during the runtime) but are now relative to the mutated counterparts they are children of.
-
-Seeing how some limbs split in two, which limb part (upper/lower) do we attach the direct children to? This decision depends on where the **rotation point** is relative to the *Limb split boundary*, where MRs above the boundary are going to get attached to the upper limb, and the ones below are going to get attached to the lower limb.
-
-### Children-of-children and Standalone MRs
-The children of the direct children of Original MRs are going to stay untouched by Mo' Bends. Same goes for MRs that are not children of Original MRs.
+## Types of models <a class='anchor' id='msp-types-of-models'></a>
+| Model renderer type | The actions Mo' Bends will perform on them
+| --- | ---
+| Original MRs | Any boxes attached directly to *Original MRs* are going to be considered for slicing. Slicing will occur only when the boxes lie on the *Limb split boundary*. They will automatically be moved around with the animated limbs, as they did during vanilla. <br><br> **Warning**: Although this is pretty unlikely for mod developers to do, and I advice against it, but if any offset is applied to the boxes during the runtime of the game (post initialization), it's going to get lost and won't be reflected in Mo' Bends. If you want to move boxes individually, you have to put them in seperate MRs.Hello there |
+| Direct children of Original MRs | MRs which are direct children of the Original MRs are going to become children of their mutated counterparts. That means that they will follow the movement of the parent limb. The rotation point and rotation angles are kept as they are (mutable during the runtime) but are now relative to the mutated counterparts they are children of. |
+| Children-of-children and Standalone MRs | The children of the direct children of Original MRs are going to stay untouched by Mo' Bends. Same goes for MRs that are not children of Original MRs. |
