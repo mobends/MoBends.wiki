@@ -19,8 +19,8 @@ Here are the rewards you can get currently:
 Once you meet the requirements for the rewards you want, make sure you to:
 
 1. Link up your **Discord** acount to your **Patreon** account. You can do that by going into Patreon `Profile settings`, then `Apps`, then log in with **Discord**!
-2. Join my [-~Discord Server~-](https://discord.gg/Epf7atm)! Once you're there, you should get the appropriate role automatically after a little-bit of a delay. If you don't get your appropriate role, make sure to reach out to the server staff (mods or the developer).
-3. You can now customize your setup on your [-~Dashboard~-](https://mobends.com/?page=dashboard). Once you're there, all you have to do is login with your Discord account, set what Minecraft username you use, and configure away!
+2. Join my [\~Discord Server\~](https://discord.gg/Epf7atm)! Once you're there, you should get the appropriate role automatically after a little-bit of a delay. If you don't get your appropriate role, make sure to reach out to the server staff (mods or the developer).
+3. You can now customize your setup on your [\~Dashboard\~](https://mobends.com/?page=dashboard). Once you're there, all you have to do is login with your Discord account, set what Minecraft username you use, and configure away!
 
 The rewards should now show up in the game for you and everyone else using Mo' Bends.
 
@@ -28,6 +28,6 @@ The rewards should now show up in the game for you and everyone else using Mo' B
 
 If you don't see the rewards on your player character, try one of the following:
 
-- Make sure you've set your *Minecraft username* properly in the [-~Dashboard~-](https://mobends.com/?page=dashboard). The letter casing matters! `MegaSteve` is different than `megasteve`.
+- Make sure you've set your *Minecraft username* properly in the [\~Dashboard\~](https://mobends.com/?page=dashboard). The letter casing matters! `MegaSteve` is different than `megasteve`.
 - Try restarting your game, and make sure you have an active **internet connection**.
-- If you still don't see your rewards, make sure to contact the developer in the [-~Discord Server~-](https://discord.gg/Epf7atm)!
+- If you still don't see your rewards, make sure to contact the developer in the [\~Discord Server\~](https://discord.gg/Epf7atm)!
