@@ -5,7 +5,7 @@ Below, you can learn what steps to take to receive them, and how to customize th
 
 ## Who receives rewards?
 
-You can get in-game rewards by pledging a monthly patronage on [-~My Patreon~-](https://www.patreon.com/goblinbob)!
+You can get in-game rewards by pledging a monthly patronage on [\~My Patreon\~](https://www.patreon.com/goblinbob)!
 Here are the rewards you can get currently:
 
 | Description | Requirements | Showcase
