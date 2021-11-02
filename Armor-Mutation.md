@@ -1,12 +1,21 @@
 # Armor Mutation
 
-This document describes the problems regarding the creating of a global system for working custom armors.
+This document describes the problems regarding the creation of a global system for working custom armors.
 
 ## Table of Contents
+* [What mods work with this system out-of-the-box](#mod-compatibility-list)
 * [How Minecraft's armors generally work](#how-armors-work)
 * [Model Standard Proposition](#msp)
   * [When will an armor model get considered for Mutation?](#msp-when)
   * [Types of models](#msp-types-of-models)
+
+## What mods work with this system out-of-the-box <a class='anchor' id='mod-compatibility-list'></a>
+Here's a list of mods that have been tested thus far and work with the system (for the most part):
+- Ice & Fire: Dragons
+- Thaumcraft 6
+
+> If you happen to use another mod that has armors, and they work with Mo' Bends, please contact the staff on my [\~Discord server\~](https://discord.gg/Epf7atm)!
+
 
 
 ## How Minecraft's armors generally work <a class='anchor' id='how-armors-work'></a>
