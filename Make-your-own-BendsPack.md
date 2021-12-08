@@ -1,3 +1,6 @@
+>
+**DEPRECATED:** This documentation applies only to unsupported versions of Mo' Bends, before 1.0.0
+
 ## Use the Mo' Bends Pack Editor
 The official **Mo' Bends Pack Editor** is currently in development, and not yet available to the public as of writing this tutorial. There are other ways to make your own BendsPack though! Look below for more guidelines
 

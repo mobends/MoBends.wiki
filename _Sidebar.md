@@ -4,11 +4,12 @@
 - [Configuring the mod](https://github.com/mobends/MoBends/wiki/Configuring-the-mod)
 
 **Internal systems (1.X)**
-- [Armor-Mutation](https://github.com/mobends/MoBends/wiki/Armor-Mutation)
+- [Armor mutation](https://github.com/mobends/MoBends/wiki/Internal-systems/Armor-Mutation)
+- [Weapon styles system](https://github.com/mobends/MoBends/wiki/Internal-systems/Weapon-Styles-System)
 
 **Internal systems (2.X)**
-- [Architecture Guide](https://github.com/mobends/MoBends/wiki/Architecture-Guide)
-- [Internal Error Reporting](https://github.com/mobends/MoBends/wiki/Internal-Error-Reporting)
+- [Architecture Guide](https://github.com/mobends/MoBends/wiki/Internal-systems/Architecture-Guide)
+- [Internal Error Reporting](https://github.com/mobends/MoBends/wiki/Internal-systems/Internal-Error-Reporting)
 
 **Legacy (unsupported)**
 - [How to install BendsPacks](https://github.com/mobends/MoBends/wiki/BendsPacks)

@@ -1,3 +1,6 @@
+>
+**DEPRECATED:** This documentation applies only to unsupported versions of Mo' Bends, before 1.0.0
+
 ## What's a BendsPack?
 BendsPacks are packs of additional user-created content for the Mo' Bends mod. They can add and alter animations for mobs animated by the core mod itself, or by addons.
 
