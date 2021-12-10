@@ -1,16 +1,15 @@
-- [Home](https://github.com/mobends/MoBends/wiki)
-- [Features](https://github.com/mobends/MoBends/wiki/Features)
-- [Supporter rewards](https://github.com/mobends/MoBends/wiki/Supporter-rewards)
-- [Configuring the mod](https://github.com/mobends/MoBends/wiki/Configuring-the-mod)
+- [Home](./Home)
+
+**Features**
+- [Supporter rewards](./Features_SupporterRewards.md)
+
+**Advanced usage**
+- [Configuring the mod](./Advanced_ConfiguringTheMod.md)
 
 **Internal systems (1.X)**
-- [Armor mutation](https://github.com/mobends/MoBends/wiki/Internal-systems/Armor-Mutation)
-- [Weapon styles system](https://github.com/mobends/MoBends/wiki/Internal-systems/Weapon-Styles-System)
+- [Armor mutation](./InternalSystems_ArmorMutation)
+- [Weapon styles system](./InternalSystems_ItemActionSystem)
 
 **Internal systems (2.X)**
-- [Architecture Guide](https://github.com/mobends/MoBends/wiki/Internal-systems/Architecture-Guide)
-- [Internal Error Reporting](https://github.com/mobends/MoBends/wiki/Internal-systems/Internal-Error-Reporting)
-
-**Legacy (unsupported)**
-- [How to install BendsPacks](https://github.com/mobends/MoBends/wiki/BendsPacks)
-- [Make your own BendsPack](https://github.com/mobends/MoBends/wiki/Make-your-own-BendsPack)
+- [Architecture Guide](./InternalSystems_ArchitectureGuide)
+- [Internal Error Reporting](./InternalSystems_InternalErrorReporting)
