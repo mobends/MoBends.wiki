@@ -10,8 +10,8 @@ Here are the rewards you can get currently:
 
 | Description | Requirements | Showcase
 | --- | --- | ---
-| Choose whatever color you like for your Sword Trail! Can be **blue**, **red**, **black** or whatever other color of the rainbow you prefer <3 | **Raspberry Tier** ($5 monthly and up) | ![Blue trail](./media/Supporter-rewards/accessory-blue-trail.gif)
-| A Ruler's Crown, with a customizable gem color! | **Frostleaf Tier** ($10 monthly and up) | ![Blue trail](./media/Supporter-rewards/accessory-rulers-crown.gif)
+| Choose whatever color you like for your Sword Trail! Can be **blue**, **red**, **black** or whatever other color of the rainbow you prefer <3 | **Raspberry Tier** ($5 monthly and up) | ![Blue trail](./_media/Supporter-rewards/accessory-blue-trail.gif)
+| A Ruler's Crown, with a customizable gem color! | **Frostleaf Tier** ($10 monthly and up) | ![Blue trail](./_media/Supporter-rewards/accessory-rulers-crown.gif)
 | MORE TO COME... | |
 
 ## What do I have to do to receive my rewards?

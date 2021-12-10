@@ -1,15 +1,15 @@
 - [Home](./Home)
 
 **Features**
-- [Supporter rewards](./Features_SupporterRewards)
+- [Supporter rewards](./Supporter-rewards)
 
 **Advanced usage**
-- [Configuring the mod](./Advanced_ConfiguringTheMod)
+- [Configuring the mod](./Configuring-the-mod)
 
 **Internal systems (1.X)**
-- [Armor mutation](./InternalSystems_ArmorMutation)
-- [Weapon styles system](./InternalSystems_ItemActionSystem)
+- [Armor mutation](./Armor-mutation)
+- [Weapon styles system](./Item-action-system)
 
 **Internal systems (2.X)**
-- [Architecture Guide](./Architecture-Guide)
-- [Internal Error Reporting](./InternalSystems_InternalErrorReporting)
+- [Architecture Guide](./Architecture-guide)
+- [Internal Error Reporting](./Internal-error-reporting)
