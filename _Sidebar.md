@@ -11,5 +11,5 @@
 - [Weapon styles system](./InternalSystems_ItemActionSystem)
 
 **Internal systems (2.X)**
-- [Architecture Guide](/internals/Architecture-Guide)
+- [Architecture Guide](./Architecture-Guide)
 - [Internal Error Reporting](./InternalSystems_InternalErrorReporting)
