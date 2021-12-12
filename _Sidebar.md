@@ -8,7 +8,7 @@
 
 **Internal systems (1.X)**
 - [Armor mutation](./Armor-mutation)
-- [Weapon styles system](./Item-action-system)
+- [Item action system](./Item-action-system)
 
 **Internal systems (2.X)**
 - [Architecture Guide](./Architecture-guide)

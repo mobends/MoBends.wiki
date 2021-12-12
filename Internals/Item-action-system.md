@@ -18,24 +18,33 @@ The proposed system aims to implement the needed features while solving their is
 ### Item entry
 A unique combination of an item id (e.g. `diamond_sword`) and custom name (can be unspecified, then applies to an unnamed item).
 
-### Action type
-There's a fixed amount of action types:
+### Use action type
+Actions that happen when "using" an item (typically right-click). There's a fixed amount of use action types:
+- `food` - Biting and chewing the item,
+- `bow` - Drawing a bow-like-item,
+- `shield` - Holding the item in front of the character like a shield,
+
+### Attack action type
+Actions that happen when using an item as a weapon (typically left-click):
 - `tool` - An animation set similar to the vanilla action animation,
 - `fists` - Fist punching
-- `food` - Biting and chewing the item
 - `sword` - One-handed sword swinging
 - `longsword` - Heavier one-handed sword swinging
-- ... (more could've been already added)
 
 # Configuration
-The system allows users to assign action types to specific item entries through either the Forge configuration GUI or through editing the `.minecraft/config/mobends.cfg` config file directly.
+The system allows users to assign use action types and attack action types to specific item entries through either the Forge configuration GUI or through editing the `.minecraft/config/mobends.cfg` config file directly.
 
 ### How to configure
 ```cfg
 general {
 	S:AppliedPacks <
 	 >
-	S:itemClassificationsRaw <
+	S:itemUseClassifications <
+		# Each line in here is an item classification
+		minecraft:apple=food
+		some_mod:*gun=bow
+	 >
+	S:itemAttackClassifications <
 		# Each line in here is an item classification
 		minecraft:*sword=longsword
 		minecraft:golden_sword=sword
