@@ -16,7 +16,7 @@ The proposed system aims to implement the needed features while solving their is
 
 # Vocabulary
 ### Item entry
-A unique combination of an item id (e.g. `diamond_sword`) and custom name (can be unspecified, then applies to an unnamed item).
+A unique combination of an item location (e.g. `minecraft:diamond_sword`) and custom name (can be unspecified, then applies to an unnamed item).
 
 ### Use action type
 Actions that happen when "using" an item (typically right-click). There's a fixed amount of use action types:
@@ -29,7 +29,6 @@ Actions that happen when using an item as a weapon (typically left-click):
 - `tool` - An animation set similar to the vanilla action animation,
 - `fists` - Fist punching
 - `sword` - One-handed sword swinging
-- `longsword` - Heavier one-handed sword swinging
 
 # Configuration
 The system allows users to assign use action types and attack action types to specific item entries through either the Forge configuration GUI or through editing the `.minecraft/config/mobends.cfg` config file directly.
@@ -97,6 +96,6 @@ Examples:
 
 ### Example assignments
 Here are some common configuration examples:
-- `minecraft:golden_sword=longsword` - Treating the vanilla gold swords as a heavier sword.
+- `minecraft:golden_sword=fists` - Treating the vanilla gold swords as fist gauntlets.
 - `=tool` - When empty-handed, the player will swing their arms as if they were using a tool.
 - `minecraft:apple=sword` - Swinging an apple like a sword

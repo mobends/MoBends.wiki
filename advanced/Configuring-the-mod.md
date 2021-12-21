@@ -28,23 +28,8 @@ animated {
 | performSpinAttack | true/false | true | Should the spin attack be part of the combo.
 | showArrowTrails | true/false | true | Should arrows be followed by trails.
 | showSwordTrails | true/false | true | Should swords be followed by trails during attacks.
-| weaponItems | WildcardResourceLocation | empty list | Which items should get recognised as weapons.
-| toolItems | WildcardResourceLocation | empty list | Which items should get recognised as tools.
-
-### WildcardResourceLocation
-This can be either a simple string equal to an item id (e.g. `minecraft:apple`), or a wildcard pattern
-which could potentially target multiple items (e.g. `minecraft:*sword`, matching all vanilla items whose ids end with `sword`).
-
-The syntax of WildcardResourceLocation is similiar to a regular ResourceLocation: `domain:path`, where `domain` is replaced with the mod the item comes from, and `path` is the "name" of the item. Both components are **case-sensitive**, so the items `Sword`, `sword` and `SWORD` aren't equal to each other.
-
-Both the `domain` and `path` are strings which can have the following structure:
-- `pattern` - matches the contents of 'pattern' exactly.
-- `*pattern` - matches any string that ends with the contents of 'pattern'
-  - (e.g. `*sword` -> `iron_sword`, `diamond_sword`, ...).
-- `pattern*` - matches any string that starts with the contents of 'pattern'
-  - (e.g. `sword*` -> `sword_flaming`, `sword_broken`, ...).
-- `*pattern*` - matches any string that contains the contents of 'pattern'
-  - (e.g. `*iron*` -> `iron_sword`, `iron_boots`, `iron_ingot`, `molten_item`, ...).
+| itemUseClassifications | ItemClassification | empty list | What animation should get played upon using a specific selection of items. <br>(Refer to the [Item action system](./Item-action-system) page for more information)
+| itemAttackClassifications | ItemClassification | empty list | What animation should get played upon attacking with a specific selection of items. <br>(Refer to the [Item action system](./Item-action-system) page for more information)
 
 # Server configuration
 Mo' Bends can be put on the server-side to unlock additional configuration.
