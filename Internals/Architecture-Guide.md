@@ -1,60 +1,116 @@
 # Motivation
-This is a document describing the ideal state of the Mo' Bends architecture. This is how it should all work in the end, and is the current target for the **1.0.0** release of **Mo' Bends** for **1.16.4**.
+This is a document describing the ideal state of the Mo' Bends architecture. This is how it should all work in the end, and is the current target for the **2.0.0** release of **Mo' Bends** for **1.16.4**.
 
 # Assets
-In the new architecture, I chose to separate the assets (animations, models, state-machines) from the systems. This is done because assets shouldn't have
-to change between versions of Minecraft, they shouldn't depend on which version of Minecraft the animations are being played and applied on. The systems
-on the other hand work hand-in-hand with the Minecraft code in order to bring these assets to life. The code should be general, minimal and testable so that porting is easier.
+In the new architecture, I chose to separate the assets (animations, models, state-machines) from the systems. This is done because assets should not have to change between versions of Minecraft, they should not depend on which version of Minecraft the animations are being played and applied on. The systems on the other hand work hand-in-hand with the Minecraft code in order to bring these assets to life. The code should be general, minimal and testable so that porting is easier.
 
 These asset files can be provided by both resource-packs as well as mods, which allows for the following:
 - Mods can provide their own metadata or even animations that will show up when used alongside Mo' Bends,
 - Resource-pack creators can create animation-sets for whatever mob they want, even outside of the the default animation-set (as long as they provide mutation data),
 
 A resource-pack that wants to add animations for mobs can contain the following:
-- **Animator files** - this is a file in a custom binary format holding animation data and a description of a finite-state-machine that controls when certain animations will get played. They have to specify which *mutator* they're basing their animators on to avoid conflicts and increase compatibility. This coupling could in theory allow users to swap between mutators and their associated animation sets on the fly.
+- **Controller files** - this is a file in a custom binary format holding animation data and a description of a finite-state-machine that controls when certain animations will get played. They have to specify which *mutator* they are basing their animators on to avoid conflicts and increase compatibility. This coupling could in theory allow users to swap between mutators and their associated animation sets on the fly.
 - **Mutator files** - .json files containing instructions on how a model should be mutated (what body parts should change and how) in order to then have a wider range of motions the character is able to perform. Default mutators for some mobs are shipped with Mo' Bends, so you can just base your animations on those.
-- **Metadata files** - .json files which the system is going to use to translate body part names into internal code field names. This separation is useful since the names of body parts in-code change frequently from version to version, and we want to keep these resource-packs as cross-version as we can. These files are rarely going to have to get created by resource-pack creators, unless they want to animate a mob outside of vanilla.
+- **Dictionary files** - .json files which the system is going to use to translate body part names into internal code field names. This separation is useful since the names of body parts in-code change frequently from version to version, and we want to keep these resource-packs as cross-version as we can. These files are rarely going to have to get created by resource-pack creators, unless they want to animate a mob outside of vanilla.
 
 ## File structure
-In the following resource-pack file structure, the `<modid>` parameter should be replaced by:
-- If creating a mod, that mod's id
-- If creating a resource-pack: `mobends`
+> Status: **In progress** 🧐
+
+The origin of assets does not matter (mods and resource-packs are both valid), but Mo' Bends looks for assets in specific places. To make assets visible, the following directory structure has to be implemented:
 
 ```
-└── assets
-    └── <modid>
-        ├── bendsanimations
-        │   ├── wolf_idle.bendsanim
-        │   ├── wolf_sitting.bendsanim
-        |   ├── player_walk.bendsanim
-        |   └── (...)
-        |
-        ├── bendsanimators
-        │   ├── wolf.bends
-        |   ├── player.bends
-        |   └── (...)
-        |
-        └── bendsmutators
-        |   ├── wolf.json
-        |   ├── player.json
-        |   └── (...)
-        |
-        └── bendsmeta
-            ├── wolf.json
-            ├── player.json
-            └── (...)
+assets/
+    <mod_id>/
+	    ...(other assets related to the <mod_id> mod)
+        bends/
+            types/
+                creature_a.json
+                creature_b__variant_1.json
+                creature_b__variant_2.json
+                ...
+			<unique_extension_name>/
+	            ...(best place to put assets related to Mo' Bends)
 
+```
+
+The `<mod_id>` snippet can be replaced by:
+- The *mod id* of the mod that is being animated. Useful for grouping textures and animations together.
+- `"mobends"` if creating alterations to vanilla mobs.
+
+> If there are seperate assets with the same filepath, that would usually result in an asset collision, and one would override the other, but declarations in `assets/<mod id>/bends/types` go around this issue, so do not worry about collisions!
+
+Apart from declarations in `assets/<mod_id>/bends/types`, there are assets like the *Controllers*, *Mutators* and *Dictionaries* that have to get linked together. The advised solution is to put them in a directory with a unique `snake_case` string, shown as `<unique_extension_name>` above. Can be your name, or the name of your resource-pack.
+
+> Make sure to all asset names and paths are in `snake_case`, otherwise the declarations can have a hard time looking for assets.
+
+Below is an example file structure, which the rest of the asset linking is going to refer to:
+```
+assets/
+	mobends/
+		textures/
+		models/
+		blockstates/
+		bends/
+			types/
+				wolf.json
+				player_alex.json
+				player_steve.json
+			example_pack/
+				wolf/
+					anim/
+						idle.bendsanim
+						run.bendsanim
+						sitting.bendsanim
+						sitting_down.bendsanim
+						standing_up.bendsanim
+						breathing.bendsanim
+					controller.bends
+					dictionary.json
+					mutator.json
+				player/
+					anim/
+						idle.bendsanim
+						run.bendsanim
+						sneak_idle.bendsanim
+						walk.bendsanim
+					controller.bends
+					dictionary.json
+					mutator_standard.json
+					mutator_slim.json
+
+```
+
+## Type definitions
+```json
+{
+	"id": "example_pack/minecraft:player/alex",
+	"meta": {
+		"name": "ExamplePack: Alex",
+		"author": "ExampleDude",
+		"description": "An example animation set (alex skin variant)."
+	},
+    "dictionary": "mobends:bends/example_pack/player/dictionary",
+    "mutator": "mobends:bends/example_pack/player/mutator_slim",
+    "controller": "mobends:bends/example_pack/player/controller",
+    "selector": {
+        "type": "core:and",
+        "conditions": [
+            {
+                "type": "core:entity_type",
+                "entityType": "minecraft:player"
+            },
+            {
+                "type": "mobends:skin_variant",
+                "variant": "slim"
+            }
+        ]
+    }
+}
 ```
 
 ## Mutator files
-```jsonc
+```json
 {
-    /**
-     * A unique identifier of this mutator. No two mutators can exist with the same id. To avoid that conflict,
-     * please adhere to the following standard: `[author/name of the pack]/[location of mob]`
-     */
-    "id": "examplepack/minecraft:wolf",
-    "target": "minecraft:wolf", // Which mob we're mutating. The ID above should match this location.
     /**
      * Describe how you'd like to change the existing parts of a model.
      */
@@ -118,21 +174,19 @@ In the following resource-pack file structure, the `<modid>` parameter should be
 }
 ```
 
-## Metadata files
-Be very careful when providing those, as it may cause conflict when using multiple resource-packs. Only create when absolutely necessary.
+## Dictionary files
 If you find the need to create one, see if there is any other resource pack mutating the same mob as you plan to, and agree on using the same mapping as in their metadata files.
-```jsonc
+```json
 {
-    "target": "minecraft:wolf", // Which mob we're providing metadata for.
     "parts": {
-        "body": { "fieldName": "bodyField" },
-        "head": { "fieldName": "headField" },
-        "mane": { "fieldName": "upperBodyField" },
-        "leg1": { "fieldName": "leg0Field" },
-        "leg2": { "fieldName": "leg1Field" },
-        "leg3": { "fieldName": "leg2Field" },
-        "leg4": { "fieldName": "leg3Field" },
-        "tail": { "fieldName": "tailField" }
+        "body": { "fieldName": "field_abcde_f" },
+        "head": { "fieldName": "field_fabcd_e" },
+        "mane": { "fieldName": "field_efabc_d" },
+        "leg1": { "fieldName": "field_defab_c" },
+        "leg2": { "fieldName": "field_cdefa_b" },
+        "leg3": { "fieldName": "field_bcdef_a" },
+        "leg4": { "fieldName": "field_abcde_f" },
+        "tail": { "fieldName": "field_fabcd_e" }
         // ...
     }
 }
